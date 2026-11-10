@@ -27,4 +27,6 @@ console.assert(regras.dentroDoHorario(22) === false, "22h em ponto recusa");
 
 // Os 5 cenários do pedido: Passo 5
 console.log("Fim. Se nenhum Assertion failed apareceu acima, tudo passou.");
+
+// Os 5 cenários do pedido: Passo 5
 console.log("Fim. Se nenhum Assertion failed apareceu acima, tudo passou.");
