@@ -60,6 +60,7 @@ module.exports = {
   dentroDoHorario,
   motivoDaRecusa,
   calcularTotal,
+}
 // Soma preço vezes quantidade, prato por prato
 function calcularSubtotal(precos, qtds) {
 return 0; // integrante 1
