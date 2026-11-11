@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Ju - Fazer Pedido</title>
+</head>
+<body>
+    <header>
+        <h1>Fazer pedido</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Voltar pro cardápio</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form action="/pedidos" method="post">
+            <fieldset>
+                <legend>Seus dados</legend>
+                <p>
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+                </p>
+                <p>
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Entrega</legend>
+                <p>
+                    <label for="bairro">Bairro</label>
+                    <select id="bairro" nome="bairro" required>
+                        <option value="">Escolha o bairro</option>
+                        <option value="rio-vermelho">Rio Vermelho (taxa R$5,00)</option>
+                        <option value="barra">Barra (taxa R$6,00)</option>
+                        <option value="pituba">Pituba (taxa R$7,00)</option>
+                        <option value="itapua">Itapuã (taxa R$9,00)</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="endereco">Endereço (rua, número e complemento)</label>
+                    <textarea nome="endereco" id="endereco" rows="2" required></textarea>
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>itens</legend>
+                <p>
+                    <label for="qtd-acaraje">Acarajé (R$ 12,90)</label>
+                    <input type="number" id="qtd-acaraje" name="itens[Acaraje]" min="0" max="20" value="0">
+                </p>
+                <p>
+                    <label for="qtd-moqueca-de-banana">Moqueca de banana (R$ 15,90)</label>
+                    <input type="number" id="qtd-moqueca-de-banana" name="itens[Moqueca]" min="0" max="20" value="0">
+                </p>
+                <p>
+                    <label for="qtd-vatapa">Vatapá (R$ 10,90)</label>
+                    <input type="number" id="qtd-vatapa" name="itens[Vatapá]" min="0" max="20" value="0">
+                </p>
+                 <p>
+                    <label for="qtd-bobó-de-camarão">Bobó de camarão (R$ 20,90)</label>
+                    <input type="number" id="qtd-bobó-de-camarão" name="itens[Bobó]" min="0" max="20" value="0">
+                </p>
+                <p>
+                    <label for="qtd-caruru">caruru (R$ 18,90)</label>
+                    <input type="number" id="qtd-caruru" name="itens[caruru]" min="0" max="20" value="0">
+                </p>
+                <p>
+                    <label for="qtd-abara">Abará (R$ 12,90)</label>
+                    <input type="number" id="qtd-abara" name="itens[abara]" min="0" max="20" value="0">
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Pagamento</legend>
+                <p>
+                    <label for="">Forma de pagamento (na entrega)</label>
+                    <select name="forma_pagamento" id="pagamento" required> <option value="">Escolha</option> <option value="dinheiro">Dinheiro</option>
+                    <option value="Pix">Pix</option></select>
+                </p>
+                <p>
+                    <label for="cupom">Cupom (opcional)</label>
+                    <input type="text" id="cupom" name="cupom" maxlength="20" placeholder="Primeira10">
+                </p>
+            </fieldset>
+            <button type="submit">Enviar pedido</button>
+        </form>
+    </main>
+    <footer></footer>
+</body>
+</html>
