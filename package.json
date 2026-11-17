@@ -11,11 +11,12 @@
     "url": "git+https://github.com/laila26117-eng/delivery-baiano-e6.git"
   },
   "type": "module",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/treino.js"
-  },
+ "main": "src/demo-pedido.js",
+"scripts": {
+"start": "node src/demo-pedido.js",
+"dev": "node --watch src/demo-pedido.js",
+"test": "node src/testar-regras.js && node src/testar-cardapio.js"
+},
   "keywords": [],
   "dependencies": {
     "dayjs": "^1.11.23"
