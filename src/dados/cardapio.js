@@ -1,8 +1,7 @@
-
 // Cardápio da Dona Ju
 // Preços em centavos
 
-const CARDAPIO = [
+export const CARDAPIO = [
     { id: 1, nome: "Acarajé", preco: 1290, estoque: 30, ativo: true },
     { id: 2, nome: "Moqueca de banana", preco: 1590, estoque: 20, ativo: true },
     { id: 3, nome: "Bobó de camarão", preco: 2090, estoque: 10, ativo: true },
@@ -11,16 +10,10 @@ const CARDAPIO = [
     { id: 6, nome: "Abará", preco: 1290, estoque: 25, ativo: true }
 ];
 
-function buscarProduto(id) {
+export function buscarProduto(id) {
     return CARDAPIO.find((produto) => produto.id === id);
 }
 
-function listarAtivos() {
+export function listarAtivos() {
     return CARDAPIO.filter((produto) => produto.ativo);
 }
-
-module.exports = {
-    CARDAPIO,
-    buscarProduto,
-    listarAtivos
-};

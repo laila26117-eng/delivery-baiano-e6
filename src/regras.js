@@ -1,15 +1,14 @@
-
 // src/regras.js - as regras do pedido da Dona Ju, em funções
 // Dinheiro sempre em centavos inteiros.
 // Nenhuma função daqui escreve na tela: recebe dados e devolve um resultado.
 
 // Os preços agora vêm do cardápio
-const { buscarProduto } = require("./dados/cardapio.js");
+import { buscarProduto } from "./dados/cardapio.js";
 
-const PEDIDO_MINIMO = 3000;
+export const PEDIDO_MINIMO = 3000;
 
 // Soma preço vezes quantidade, prato por prato
-function calcularSubtotal(precos, qtds) {
+export function calcularSubtotal(precos, qtds) {
     let subtotal = 0;
 
     for (let i = 0; i < precos.length; i++) {
@@ -20,7 +19,7 @@ function calcularSubtotal(precos, qtds) {
 }
 
 // Soma os itens do pedido: [{ id, qtd }, ...], com o preço do cardápio
-function subtotalDosItens(itens) {
+export function subtotalDosItens(itens) {
     return itens.reduce(
         (soma, item) => soma + buscarProduto(item.id).preco * item.qtd,
         0
@@ -28,7 +27,7 @@ function subtotalDosItens(itens) {
 }
 
 // Taxa de entrega pelo bairro; 0 quer dizer que não entregamos lá
-function calcularTaxa(bairro) {
+export function calcularTaxa(bairro) {
     switch (bairro) {
         case "Rio Vermelho":
             return 500;
@@ -44,19 +43,19 @@ function calcularTaxa(bairro) {
 }
 
 // Cupom PRIMEIRA10: 10% nos itens, só na primeira compra
-function calcularDesconto(subtotal, cupom, primeiraCompra) {
+export function calcularDesconto(subtotal, cupom, primeiraCompra) {
     const valeCupom = cupom === "PRIMEIRA10" && primeiraCompra;
 
     return valeCupom ? Math.round((subtotal * 10) / 100) : 0;
 }
 
 // Pedidos das 11h às 22h; 22h em ponto já recusa
-function dentroDoHorario(hora) {
+export function dentroDoHorario(hora) {
     return hora >= 11 && hora < 22;
 }
 
 // Devolve o motivo da recusa, ou "" quando o pedido pode seguir
-function motivoDaRecusa(pedido) {
+export function motivoDaRecusa(pedido) {
     if (calcularTaxa(pedido.bairro) === 0) {
         return `não entregamos em ${pedido.bairro}`;
     }
@@ -73,7 +72,7 @@ function motivoDaRecusa(pedido) {
 }
 
 // Total: itens, menos o desconto, mais a taxa de entrega
-function calcularTotal(pedido) {
+export function calcularTotal(pedido) {
     const subtotal = subtotalDosItens(pedido.itens);
     const desconto = calcularDesconto(
         subtotal,
@@ -84,14 +83,3 @@ function calcularTotal(pedido) {
 
     return subtotal - desconto + taxa;
 }
-
-module.exports = {
-    calcularSubtotal,
-    subtotalDosItens,
-    calcularTaxa,
-    calcularDesconto,
-    dentroDoHorario,
-    motivoDaRecusa,
-    calcularTotal,
-    PEDIDO_MINIMO,
-};

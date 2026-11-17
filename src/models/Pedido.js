@@ -1,14 +1,15 @@
 // src/models/Pedido.js - o pedido da Dona Ju como classe
 // Valida estoque e pedido mínimo, e calcula o total com as regras do regras.js.
-const regras = require("../regras.js");
-const ItemPedido = require("./ItemPedido.js");
-class Pedido {
+import * as regras from "../regras.js";
+import ItemPedido from "./ItemPedido.js";
+export default class Pedido {
     #itens = [];
     constructor(bairro, hora, cupom = "", primeiraCompra = false) {
         this.bairro = bairro;
         this.hora = hora;
         this.cupom = cupom;
         this.primeiraCompra = primeiraCompra;
+        this.criadoEm = new Date();
     }
     adicionarItem(produto, qtd) {
         if (!produto.temEstoque(qtd)) {
@@ -43,4 +44,3 @@ class Pedido {
         return subtotal - desconto + regras.calcularTaxa(this.bairro);
     }
 }
-module.exports = Pedido;
