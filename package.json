@@ -10,11 +10,14 @@
     "type": "git",
     "url": "git+https://github.com/laila26117-eng/delivery-baiano-e6.git"
   },
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/treino.js"
   },
-  "keywords": []
+  "keywords": [],
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  }
 }
