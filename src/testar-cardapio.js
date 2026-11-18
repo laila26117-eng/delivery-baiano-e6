@@ -1,9 +1,9 @@
 
-const {
+import {
     CARDAPIO,
     buscarProduto,
     listarAtivos
-} = require("./dados/cardapio.js");
+} from "./dados/cardapio.js";
 
 console.log("Testando o cardápio...");
 
