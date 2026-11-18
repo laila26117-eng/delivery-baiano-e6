@@ -9,14 +9,12 @@ const reais = new Intl.NumberFormat("pt-BR", {
 });
 
 const acaraje = new Produto(1, "Acarajé", 1200, 30);
-const abara = new Produto(2, "Abará", 1000, 20);
-const cocada = new Produto(6, "Cocada", 600, 40);
+const abara = new Produto(6, "Abará", 1290, 25);
 
 const pedido = new Pedido("Barra", 12);
 
 pedido.adicionarItem(acaraje, 2);
 pedido.adicionarItem(abara, 1);
-pedido.adicionarItem(cocada, 1);
 
 const gravado = await salvar(pedido.paraObjeto());
 
