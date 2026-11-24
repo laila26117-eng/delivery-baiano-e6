@@ -47,6 +47,13 @@ O repositório disponibiliza as funções assíncronas `salvar()`, `listar()` e 
 | dayjs | ^1.11.23 | Data e hora do pedido em português | MIT |
 
 ## npm audit
+Rodado em 17/11/2026: `found 0 vulnerabilities`.
+
+## Segurança das dependências
+
+Foi executado o comando `npm audit` para verificar as dependências do projeto.
+
+Resultado: 0 vulnerabilidades encontradas.
 
 Rodado em 17/11/2026: `found 0 vulnerabilities`.
 
