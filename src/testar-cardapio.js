@@ -1,20 +1,20 @@
-
-const {
+﻿
+import {
     CARDAPIO,
     buscarProduto,
     listarAtivos
-} = require("./dados/cardapio.js");
+} from "./dados/cardapio.js";
 
-console.log("Testando o cardápio...");
+console.log("Testando o cardÃ¡pio...");
 
 console.assert(
     CARDAPIO.length >= 6,
-    "O cardápio tem pelo menos 6 produtos"
+    "O cardÃ¡pio tem pelo menos 6 produtos"
 );
 
 console.assert(
-    buscarProduto(1).nome === "Acarajé",
-    "O ID 1 é o Acarajé"
+    buscarProduto(1).nome === "Acaraj\u00e9",
+    "O ID 1 Ã© o Acaraj\u00e9"
 );
 
 console.assert(
@@ -30,3 +30,6 @@ console.assert(
 console.log(listarAtivos().map((p) => p.nome));
 
 console.log("Fim. Se nenhum Assertion failed apareceu acima, tudo passou.");
+
+
+

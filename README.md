@@ -21,3 +21,9 @@ node src/pedido-agora.js # um pedido com a hora de agora
 | dayjs | ^1.11.23 | data e hora do pedido em português | MIT |
 ## npm audit
 Rodado em 17/11/2026: `found 0 vulnerabilities`.
+
+## Segurança das dependências
+
+Foi executado o comando `npm audit` para verificar as dependências do projeto.
+
+Resultado: 0 vulnerabilidades encontradas.

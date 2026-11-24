@@ -1,13 +1,13 @@
-// src/demo-pedido.js - monta pedidos com as classes Produto e Pedido
-// Rodar na pasta do repositório: node src/demo-pedido.js
-const Produto = require("./models/Produto.js");
-const Pedido = require("./models/Pedido.js");
+﻿// src/demo-pedido.js - monta pedidos com as classes Produto e Pedido
+// Rodar na pasta do repositÃ³rio: node src/demo-pedido.js
+import Produto from "./models/Produto.js";
+import Pedido from "./models/Pedido.js";
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const acaraje = new Produto(1, "Acarajé", 1200, 30);
-const abara = new Produto(2, "Abará", 1000, 20);
-const vatapa = new Produto(5, "Vatapá", 1500, 15);
+const acaraje = new Produto(1, "AcarajÃ©", 1200, 30);
+const abara = new Produto(2, "AbarÃ¡", 1000, 20);
+const vatapa = new Produto(5, "VatapÃ¡", 1500, 15);
 const cocada = new Produto(6, "Cocada", 600, 40);
-const bobo = new Produto(4, "Bobó de camarão", 3800, 0, false);
+const bobo = new Produto(4, "BobÃ³ de camarÃ£o", 3800, 0, false);
 const pedido1 = new Pedido("Barra", 12);
 pedido1.adicionarItem(acaraje, 2);
 pedido1.adicionarItem(abara, 1);
