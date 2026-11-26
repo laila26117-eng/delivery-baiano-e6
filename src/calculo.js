@@ -1,8 +1,8 @@
-
+﻿
 // src/calculo.js - mostra os pedidos na tela usando as regras do regras.js
-// Rodar na pasta do repositório: node src/calculo.js
-const regras = require("./regras.js");
-const { buscarProduto } = require("./dados/cardapio.js");
+// Rodar na pasta do repositÃ³rio: node src/calculo.js
+import * as regras from "./regras.js";
+import { buscarProduto } from "./dados/cardapio.js";
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 function mostrarPedido(pedido) {
@@ -28,6 +28,7 @@ mostrarPedido({ itens: [{ id: 5, qtd: 2 }], bairro: "Rio Vermelho", hora: 19, pr
 
 mostrarPedido({ itens: [{ id: 1, qtd: 1 }, { id: 6, qtd: 1 }], bairro: "Pituba", hora: 12, primeiraCompra: false, cupom: "" });
 
-mostrarPedido({ itens: [{ id: 3, qtd: 1 }], bairro: "Itapuã", hora: 22, primeiraCompra: false, cupom: "" });
+mostrarPedido({ itens: [{ id: 3, qtd: 1 }], bairro: "ItapuÃ£", hora: 22, primeiraCompra: false, cupom: "" });
 
 mostrarPedido({ itens: [{ id: 4, qtd: 1 }], bairro: "Liberdade", hora: 13, primeiraCompra: false, cupom: "" });
+
