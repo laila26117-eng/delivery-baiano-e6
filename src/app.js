@@ -15,6 +15,8 @@ app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 // 4. As rotas
 app.use(rotasProdutos);
+app.use(rotasPedidos);
+
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
 res.status(404).json({ erro: `rota não encontrada: ${req.method} ${req.url}` });
