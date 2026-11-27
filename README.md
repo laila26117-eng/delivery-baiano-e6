@@ -83,3 +83,23 @@ node src/listar-pedidos.js # mostra os pedidos gravados
 | 4 | Fechei o terminal, abri outro e rodei node src/listar-pedidos.js | 2 pedido(s) no
 arquivo, #1 e #2 | |
 | 5 | Busquei o pedido 99 | O pedido 99 não existe | |
+
+## Banco de dados (PostgreSQL)
+
+Para testar sem instalar nada: [db-fiddle.com](https://www.db-fiddle.com/), escolhendo **Database: PostgreSQL 17**.
+Cole o `db/schema.sql` e, logo embaixo, o `db/seed.sql` no painel **Schema SQL**, coloque as consultas 1 a 6 de `db/consultas.sql` no **Query SQL** e clique em **Run**. Cada consulta gera sua tabela de resultado logo abaixo.
+
+Na máquina, é necessário ter **PostgreSQL 16 ou superior** e **pgAdmin 4**.
+1. No pgAdmin: **Databases > Create > Database**, com o nome `delivery`.
+2. Clique com o botão direito em `delivery` > **Query Tool > Open File** > selecione `db/schema.sql` > aperte **F5**.
+3. Abra `db/seed.sql` no **Query Tool** e aperte **F5**.
+4. Para testar: abra `db/consultas.sql` e execute **uma consulta por vez** (selecionando o trecho e apertando **F5**). A consulta 7 (`DELETE`) deve falhar de propósito para proteger o histórico do pedido 1; para desativar um prato, use `ativo = false`.
+
+Para recomeçar do zero, rode `db/schema.sql` e `db/seed.sql` novamente.
+
+Pelo `psql` (**SQL Shell**, no Windows), use barras normais (`/`) no caminho dos arquivos:
+
+```sql
+\c delivery
+\i 'D:/projetos/delivery-baiano-eN/db/schema.sql'
+\i 'D:/projetos/delivery-baiano-eN/db/seed.sql'
