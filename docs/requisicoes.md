@@ -1,4 +1,6 @@
 # Requisições da API (Aula 16)
+Conferido de novo em 30/11, depois das camadas (Aula 20): as 11 requisições foram testadas.
+Conferido de novo em 30/11, depois das camadas (Aula 20): as 11 deram o mesmo resultado.
 Ligar o servidor: `npm run api`. Testar em outro terminal, no Git Bash.
 | # | Requisição | Esperado | Deu certo? |
 |---|---|---|---|
