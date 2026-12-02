@@ -1,4 +1,6 @@
 // src/app.js - o servidor do Delivery: middlewares, rotas e erros
+import rotasAuth from "./rotas/auth.js";
+import { ErroValidacao, ErroNaoEncontrado, ErroNaoAutenticado } from "./erros.js";
 import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
@@ -32,6 +34,20 @@ app.use((req, res) => {
 
 // 6. A central de erros: cada erro com o seu status
 app.use((erro, req, res, next) => {
+if (erro instanceof ErroValidacao) {
+return res.status(400).json({ erro: erro.message });
+}
+if (erro instanceof ErroNaoEncontrado) {
+return res.status(404).json({ erro: erro.message });
+}
+if (erro.type === "entity.parse.failed") {
+return res.status(400).json({ erro: "o corpo não é um JSON válido" });
+}
+if (erro instanceof ErroNaoAutenticado) {
+return res.status(401).json({ erro: erro.message });
+}
+console.error(erro); // o detalhe fica só no terminal
+res.status(500).json({ erro: "erro interno, tente de novo em instantes" });
   if (erro instanceof ErroValidacao) {
     return res.status(400).json({ erro: erro.message });
   }
