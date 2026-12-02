@@ -16,3 +16,11 @@ export class ErroNaoEncontrado extends Error {
         this.name = "ErroNaoEncontrado";
     }
 }
+
+// Sem login ou com token ruim: a pessoa não provou quem é (401)
+export class ErroNaoAutenticado extends Error {
+    constructor(mensagem) {
+        super(mensagem);
+        this.name = "ErroNaoAutenticado";
+    }
+}
