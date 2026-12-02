@@ -7,3 +7,11 @@ rotas.post("/auth/cadastro", controller.cadastro);
 rotas.post("/auth/login", controller.login);
 rotas.get("/auth/eu", autenticar, controller.eu); // só com token
 export default rotas;
+
+const rotas = Router();
+
+rotas.post("/auth/cadastro", controller.cadastro);
+rotas.post("/auth/login", controller.login);
+rotas.get("/auth/eu", autenticar, controller.eu); // só com token
+
+export default rotas;
