@@ -1,6 +1,3 @@
-
-// src/erros.js - os erros do delivery, cada um com o seu nome
-
 // Dado que não serve: preço negativo, sem estoque, fora do horário...
 export class ErroValidacao extends Error {
     constructor(mensagem) {
@@ -14,5 +11,13 @@ export class ErroNaoEncontrado extends Error {
     constructor(mensagem) {
         super(mensagem);
         this.name = "ErroNaoEncontrado";
+    }
+}
+
+// Sem login ou com token ruim: a pessoa não provou quem é (401)
+export class ErroNaoAutenticado extends Error {
+    constructor(mensagem) {
+        super(mensagem);
+        this.name = "ErroNaoAutenticado";
     }
 }
