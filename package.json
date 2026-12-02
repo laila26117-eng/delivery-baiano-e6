@@ -12,15 +12,17 @@
   },
   "type": "module",
   "main": "src/demo-pedido.js",
-"scripts": {
-"start": "node src/demo-pedido.js",
-"dev": "node --watch src/demo-pedido.js",
-"test": "node src/testar-regras.js && node src/testar-cardapio.js",
-"api": "node --watch src/server.js"
-},
+  "scripts": {
+    "start": "node src/demo-pedido.js",
+    "dev": "node --watch src/demo-pedido.js",
+    "test": "node src/testar-regras.js && node src/testar-cardapio.js",
+    "api": "node --watch src/server.js"
+  },
   "keywords": [],
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "dayjs": "^1.11.23",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
   }
 }
