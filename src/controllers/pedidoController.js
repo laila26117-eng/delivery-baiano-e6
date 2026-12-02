@@ -34,3 +34,4 @@ export async function mudarStatus(req, res) {
   const pedido = await servico.mudarStatus(Number(req.params.id), status);
   res.json(pedido);
 }
+}
