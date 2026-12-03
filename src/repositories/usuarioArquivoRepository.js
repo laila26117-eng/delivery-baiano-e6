@@ -1,47 +1,14 @@
-// src/repositories/usuarioArquivoRepository.js - guarda os usuários em data/usuarios.json
-// Quando o banco chegar, só este arquivo muda (as outras camadas ficam iguais)
+
+// src/repositories/usuarioArquivoRepository.js
+// Guarda os usuários em data/usuarios.json
+
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-const PASTA = path.join(import.meta.dirname, "..", "..", "data");
-const ARQUIVO = path.join(PASTA, "usuarios.json");
-// Todos os usuários gravados; se o arquivo ainda não existe, lista vazia
-export async function listar() {
-try {
-const texto = await readFile(ARQUIVO, "utf-8");
-return JSON.parse(texto);
-} catch (erro) {
-if (erro.code === "ENOENT") {
-return [];
-}
-throw erro;
-}
-}
-// O usuário com esse e-mail, ou undefined
-export async function buscarPorEmail(email) {
-const usuarios = await listar();
-return usuarios.find((usuario) => usuario.email === email);
-}
-// O usuário com esse id, ou undefined
-export async function buscarPorId(id) {
-const usuarios = await listar();
-return usuarios.find((usuario) => usuario.id === id);
-}
-// Dá o próximo id, grava a lista inteira e devolve o usuário com o id
-export async function salvar(dados) {
-const usuarios = await listar();
-const maiorId = usuarios.reduce((maior, usuario) => Math.max(maior, usuario.id), 0);
-const novo = { id: maiorId + 1, ...dados, criadoEm: new Date().toISOString() };
-usuarios.push(novo);
-await mkdir(PASTA, { recursive: true });
-await writeFile(ARQUIVO, JSON.stringify(usuarios, null, 2), "utf-8");
-
-return novo;
-}
 
 const PASTA = path.join(import.meta.dirname, "..", "..", "data");
 const ARQUIVO = path.join(PASTA, "usuarios.json");
 
-// Todos os usuários gravados; se o arquivo ainda não existe, lista vazia
+// Lista todos os usuários
 export async function listar() {
   try {
     const texto = await readFile(ARQUIVO, "utf-8");
@@ -54,25 +21,42 @@ export async function listar() {
   }
 }
 
-// O usuário com esse e-mail, ou undefined
+// Busca usuário pelo e-mail
 export async function buscarPorEmail(email) {
   const usuarios = await listar();
   return usuarios.find((usuario) => usuario.email === email);
 }
 
-// O usuário com esse id, ou undefined
+// Busca usuário pelo ID
 export async function buscarPorId(id) {
   const usuarios = await listar();
   return usuarios.find((usuario) => usuario.id === id);
 }
 
-// Dá o próximo id, grava a lista inteira e devolve o usuário com o id
+// Salva um novo usuário
 export async function salvar(dados) {
   const usuarios = await listar();
-  const maiorId = usuarios.reduce((maior, usuario) => Math.max(maior, usuario.id), 0);
-  const novo = { id: maiorId + 1, ...dados, criadoEm: new Date().toISOString() };
+
+  const maiorId = usuarios.reduce(
+    (maior, usuario) => Math.max(maior, usuario.id),
+    0
+  );
+
+  const novo = {
+    id: maiorId + 1,
+    ...dados,
+    criadoEm: new Date().toISOString()
+  };
+
   usuarios.push(novo);
+
   await mkdir(PASTA, { recursive: true });
-  await writeFile(ARQUIVO, JSON.stringify(usuarios, null, 2), "utf-8");
+
+  await writeFile(
+    ARQUIVO,
+    JSON.stringify(usuarios, null, 2),
+    "utf-8"
+  );
+
   return novo;
 }

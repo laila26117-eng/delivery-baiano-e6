@@ -21,4 +21,4 @@ export class ErroNaoAutenticado extends Error {
         this.name = "ErroNaoAutenticado";
     }
 }
-}
+
