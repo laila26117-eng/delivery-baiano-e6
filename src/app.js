@@ -5,6 +5,7 @@ import express from "express";
 import path from "node:path";
 
 import rotasAuth from "./rotas/auth.js";
+import rotasRelatorios from "./rotas/relatorios.js";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
 
@@ -32,6 +33,7 @@ app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 app.use(rotasProdutos);
 app.use(rotasPedidos);
 app.use(rotasAuth);
+app.use(rotasRelatorios);
 
 // Rota não encontrada
 app.use((req, res) => {
