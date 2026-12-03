@@ -5,14 +5,15 @@ import * as repositorio from "../repositories/usuarioArquivoRepository.js";
 import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 const CUSTO = 10; // 2 elevado a 10 voltas no bcrypt
+const PERFIS = ["cliente", "cozinha", "admin"];
 // A senhaHash nunca sai da API
 function semSenha({ senhaHash, ...usuario }) {
 return usuario;
 }
-// Cria a conta: sempre com perfil cliente, a senha vira hash
-export async function cadastrar({ nome, email, telefone, senha }) {
-if (!nome || !email) {
-throw new ErroValidacao("informe nome e e-mail");
+// só o src/criar-usuario.js, no terminal, cria cozinha e admin
+export async function cadastrar({ nome, email, telefone, senha }, perfil = "cliente") {
+if (!PERFIS.includes(perfil)) {
+throw new ErroValidacao("perfil inválido");
 }
 if (typeof senha !== "string" || senha.length < 8) {
 throw new ErroValidacao("a senha precisa de pelo menos 8 caracteres");
@@ -21,8 +22,7 @@ if (await repositorio.buscarPorEmail(email)) {
 throw new ErroValidacao("e-mail já cadastrado");
 }
 const senhaHash = await bcrypt.hash(senha, CUSTO);
-const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil:
-"cliente" });
+const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil });
 return semSenha(usuario);
 }
 // Confere e-mail e senha e devolve o token
