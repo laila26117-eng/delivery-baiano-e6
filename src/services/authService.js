@@ -6,12 +6,14 @@ import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 const CUSTO = 10; // 2 elevado a 10 voltas no bcrypt
 const PERFIS = ["cliente", "cozinha", "admin"];
+const VERSAO_AVISO = "2026-12-04"; // muda quando o texto do public/privacidade.html mudar
 // A senhaHash nunca sai da API
 function semSenha({ senhaHash, ...usuario }) {
 return usuario;
 }
 // só o src/criar-usuario.js, no terminal, cria cozinha e admin
-export async function cadastrar({ nome, email, telefone, senha }, perfil = "cliente") {
+export async function cadastrar({ nome, email, telefone, senha, aceitouPrivacidade },
+perfil = "cliente") {
 if (!PERFIS.includes(perfil)) {
 throw new ErroValidacao("perfil inválido");
 }
@@ -22,7 +24,12 @@ if (await repositorio.buscarPorEmail(email)) {
 throw new ErroValidacao("e-mail já cadastrado");
 }
 const senhaHash = await bcrypt.hash(senha, CUSTO);
-const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil });
+// A prova do consentimento: qual versão do aviso a pessoa aceitou, e quando
+const consentimento = aceitouPrivacidade
+? { versao: VERSAO_AVISO, em: new Date().toISOString() }
+: null;
+const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil,
+consentimento });
 return semSenha(usuario);
 }
 // Confere e-mail e senha e devolve o token
