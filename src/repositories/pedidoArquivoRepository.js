@@ -47,3 +47,17 @@ export async function atualizarStatus(id, status) {
     await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
     return pedido;
 }
+
+// LGPD: tira o nome do cliente dos pedidos da conta. Valores, itens e bairro
+// ficam, porque a contadora precisa deles. Devolve quantos pedidos mudaram
+export async function anonimizarCliente(usuarioId) {
+  const pedidos = await listar();
+  const daConta = pedidos.filter((pedido) => pedido.usuarioId === usuarioId);
+  for (const pedido of daConta) {
+    pedido.cliente = "Cliente removido";
+  }
+  if (daConta.length > 0) {
+    await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
+  }
+  return daConta.length;
+}
