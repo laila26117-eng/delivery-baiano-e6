@@ -17,7 +17,8 @@ Equipe E6 — versão de 03/12/2026
 
 ## 3. Como o cliente pede para ver, corrigir ou apagar os dados dele
 - Ver os dados: o próprio cliente consulta seus dados de cadastro pela rota `GET /auth/eu` e seus pedidos pela rota `GET /pedidos/meus`.
-- Corrigir ou apagar: como o sistema ainda não tem opção automática para editar ou excluir a conta, o cliente precisa pedir a alteração ou exclusão diretamente para a administração do delivery.
+- Corrigir dados: o cliente pode solicitar a correção diretamente à administração do delivery.
+- Apagar dados: o cliente pode excluir sua própria conta pela rota `DELETE /auth/conta`. O sistema remove ou anonimiza os dados pessoais, preservando as informações dos pedidos que precisam continuar registradas.
 
 ## 4. O que nunca sai do sistema
 - Os dados dos clientes, como nome, telefone, endereço e e-mail, não devem ser enviados em prints, planilhas ou grupos de WhatsApp.
@@ -43,7 +44,7 @@ Equipe E6 — versão de 03/12/2026
 | Campo | Exemplo | Por que guardar |
 | :--- | :--- | :--- |
 | `em` | `"2026-12-04T18:38:39.461Z"` | Registrar a data e hora exatas da operação para rastreabilidade cronológica. |
-| `usuarioId` | `1` (ou `null`) | Identificar qual conta realizou a ação (ou indicar acesso não autenticado/falha de login). |
+| `usuarioId` | `1` (ou `null`) | Identificar qual conta realizou a ação ou indicar que o acesso ocorreu sem usuário autenticado. |
 | `perfil` | `"cliente"` (ou `null`) | Verificar o nível de permissão do usuário no momento da requisição. |
 | `metodo` | `"DELETE"` | Saber qual operação HTTP foi executada (leitura, criação, alteração ou exclusão). |
 | `caminho` | `"/auth/conta"` | Identificar qual recurso/rota foi acessado (sem parâmetros de consulta após `?`). |
