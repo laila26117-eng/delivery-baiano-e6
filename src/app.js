@@ -7,6 +7,8 @@ import {
   ErroSemPermissao
 } from "./erros.js";
 
+import { auditar } from "./middlewares/auditar.js";
+
 import express from "express";
 import path from "node:path";
 
@@ -22,6 +24,9 @@ app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
 });
+
+// Auditoria: registra acessos a contas, pedidos e relatórios
+app.use(auditar);
 
 // Recebe JSON
 app.use(express.json());
