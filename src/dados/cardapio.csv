@@ -1,7 +1,7 @@
-﻿id;nome;preco;estoque;ativo
-1;Acarajé;12,90;30;sim
-2;Moqueca de banana;15,90;20;sim
-3;Bobó de camarão;20,90;10;sim
-4;Vatapá;10,90;15;sim
-5;Caruru;18,90;12;sim
-6;Abará;12,90;25;sim
+﻿id;nome;preco;estoque;ativo;descricao
+1;Acarajé;12,90;30;sim;Bolinho típico baiano feito com massa de feijão-fradinho e frito no azeite de dendê.
+2;Moqueca de banana;15,90;20;sim;Prato preparado com banana cozida em um molho temperado ao estilo baiano.
+3;Bobó de camarão;20,90;10;sim;Prato cremoso da culinária baiana preparado com camarão e aipim.
+4;Vatapá;10,90;15;sim;Creme típico baiano, conhecido por sua textura cremosa e temperos marcantes.
+5;Caruru;18,90;12;sim;Prato tradicional baiano preparado com quiabo e temperos.
+6;Abará;12,90;25;sim;Prato típico baiano feito com massa de feijão-fradinho cozida em folha de bananeira.
