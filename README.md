@@ -116,3 +116,49 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 Cole o resultado no `JWT_SEGREDO` do `.env`. Sem o `.env`, o servidor não liga e avisa o que falta.
+## Banco de dados (Supabase)
+
+A API utiliza PostgreSQL hospedado no Supabase para armazenar os usuários e pedidos.
+
+### Configuração do banco
+
+1. Crie uma conta no [Supabase](https://supabase.com/) e tenha acesso ao projeto da equipe.
+2. No repositório, copie o arquivo `.env.example` para `.env`.
+3. No arquivo `.env`, preencha a variável `DATABASE_URL` com o endereço de conexão do Supabase (Session pooler).
+4. Não compartilhe o arquivo `.env` e nunca publique a senha do banco no GitHub.
+
+### Criar as tabelas
+
+1. Acesse o projeto no Supabase.
+2. Abra o **SQL Editor**.
+3. Abra o arquivo `db/supabase.sql` do repositório.
+4. Copie o conteúdo e cole no SQL Editor.
+5. Clique em **Run**.
+
+As tabelas `usuarios` e `pedidos` serão criadas no banco.
+
+### Testar a conexão
+
+Na pasta do projeto, execute:
+
+```bash
+node src/testar-banco.js
+```
+
+Se estiver tudo certo, aparecerá uma mensagem confirmando a conexão e as tabelas `pedidos` e `usuarios`.
+
+### Iniciar a API
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie a API:
+
+```bash
+npm run api
+```
+
+A API utilizará o banco Supabase configurado no arquivo `.env`.
