@@ -3,22 +3,22 @@
 import Produto from "../models/Produto.js";
 import Pedido from "../models/Pedido.js";
 import { buscarProduto } from "../dados/cardapio.js";
-import * as repositorio from "../repositories/pedidoArquivoRepository.js";
+import * as repositorio from "../repositories/pedidoPgRepository.js";
 import { ErroValidacao, ErroNaoEncontrado, ErroSemPermissao } from "../erros.js";
 
 // Os status que um pedido pode ter, na ordem
 const STATUS = ["recebido", "em preparo", "saiu para entrega", "entregue", "cancelado"];
 
-// O prato do cardápio vira um Produto, que sabe conferir o estoque
+// O prato do cardÃ¡pio vira um Produto, que sabe conferir o estoque
 function produtoDoCardapio(id) {
   const dados = buscarProduto(Number(id));
   if (!dados) {
-    throw new ErroValidacao(`prato ${id} não existe`);
+    throw new ErroValidacao(`prato ${id} nÃ£o existe`);
   }
   return new Produto(dados.id, dados.nome, dados.preco, dados.estoque, dados.ativo);
 }
 
-// Cria o pedido no nome de quem está logado, valida e grava
+// Cria o pedido no nome de quem estÃ¡ logado, valida e grava
 export async function criarPedido({ cliente, bairro, hora, itens }, usuario) {
   if (!cliente) {
     throw new ErroValidacao("informe o nome do cliente");
@@ -33,14 +33,14 @@ export async function criarPedido({ cliente, bairro, hora, itens }, usuario) {
   return repositorio.salvar({ cliente, usuarioId: usuario.id, ...pedido.paraObjeto() });
 }
 
-// Um pedido pelo número: o cliente só vê o que é dele
+// Um pedido pelo nÃºmero: o cliente sÃ³ vÃª o que Ã© dele
 export async function buscarPedido(id, usuario) {
   const pedido = await repositorio.buscarPorId(id);
   if (!pedido) {
-    throw new ErroNaoEncontrado(`pedido ${id} não existe`);
+    throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
   }
   if (usuario.perfil === "cliente" && pedido.usuarioId !== usuario.id) {
-    throw new ErroSemPermissao("esse pedido não é seu");
+    throw new ErroSemPermissao("esse pedido nÃ£o Ã© seu");
   }
   return pedido;
 }
@@ -51,20 +51,20 @@ export async function listarDoCliente(usuarioId) {
   return pedidos.filter((pedido) => pedido.usuarioId === usuarioId).reverse();
 }
 
-// A fila da cozinha: o que ainda não foi entregue nem cancelado
+// A fila da cozinha: o que ainda nÃ£o foi entregue nem cancelado
 export async function listarFila() {
   const pedidos = await repositorio.listar();
   return pedidos.filter((pedido) => pedido.status !== "entregue" && pedido.status !== "cancelado");
 }
 
-// A cozinha muda só o status
+// A cozinha muda sÃ³ o status
 export async function mudarStatus(id, status) {
   if (!STATUS.includes(status)) {
-    throw new ErroValidacao(`status inválido. Use um destes: ${STATUS.join(", ")}`);
+    throw new ErroValidacao(`status invÃ¡lido. Use um destes: ${STATUS.join(", ")}`);
   }
   const pedido = await repositorio.atualizarStatus(id, status);
   if (!pedido) {
-    throw new ErroNaoEncontrado(`pedido ${id} não existe`);
+    throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
   }
   return pedido;
 }
