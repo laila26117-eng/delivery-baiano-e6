@@ -167,13 +167,43 @@ A API utilizará o banco Supabase configurado no arquivo `.env`.
 
 ### Pré-requisitos
 Para executar o sistema localmente com Docker, é necessário ter instalado na máquina:
-* **Docker Desktop** (aberto e em execução)
-* **Git Bash** (no Windows)
+- **Docker Desktop** (aberto e em execução)
+- **Git Bash** (no Windows)
 
 ### 1. Configuração das variáveis de ambiente (`.env`)
 Na raiz do repositório, crie um arquivo chamado `.env` contendo as variáveis de conexão com o banco e segurança (nunca envie este arquivo para o repositório). Utilize a estrutura abaixo preenchendo com as credenciais reais da equipe:
 
-```env
-DATABASE_URL=postgresql://usuario:senha@host:porta/postgres
-JWT_SEGREDO=sua_chave_secreta_aqui
-PORT=3000
+    DATABASE_URL=postgresql://usuario:senha@host:porta/postgres
+    JWT_SEGREDO=sua_chave_secreta_aqui
+    PORT=3000
+
+### 2. Geração do certificado HTTPS (autoassinado)
+Como o Nginx atende via HTTPS na porta `8443`, gere o certificado local executando o comando abaixo em uma única linha no **Git Bash** (na raiz do projeto):
+
+    mkdir -p nginx/certs && MSYS_NO_PATHCONV=1 openssl req -x509 -nodes -newkey rsa:2048 -days 30 -keyout nginx/certs/chave.pem -out nginx/certs/certificado.pem -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+
+### 3. Como subir a aplicação
+Com o Docker Desktop aberto, execute no terminal:
+
+    docker compose up -d --build
+
+Acesse no navegador: `https://localhost:8443` (ao aparecer o aviso de certificado autoassinado, clique em **Avançado** e **Continuar para localhost**).
+
+### 4. Conferência de funcionamento (D1 a D9)
+
+| # | O que fazer | Esperado | Resultado |
+| :--- | :--- | :--- | :--- |
+| **D1** | `docker compose ps` | `api` e `nginx` Up | OK — api (Up, porta 3000) e nginx (Up, portas 8080 e 8443) |
+| **D2** | `https://localhost:8443` no navegador | abre, depois do aviso | OK — abriu o Delivery com https:// após aceitar o certificado local |
+| **D3** | `curl -k https://localhost:8443/produtos` | 200, o cardápio | OK — 200 OK com os 6 pratos do cardápio em JSON |
+| **D4** | `curl -I http://localhost:8080` | 301, Location: `https://localhost:8443/` | OK — 301 Moved Permanently redirecionando para `https://localhost:8443/` |
+| **D5** | cadastro e login | 201 e 200, com o token | OK — 201 Created no cadastro e 200 OK com token JWT no login |
+| **D6** | `curl -k https://localhost:8443/pedidos` (sem token) | 401 | OK — 401 Unauthorized ("faça login para continuar") |
+| **D7** | um pedido como cliente | 201, e a linha aparece no Supabase | OK — 201 Created (pedido #2, total R$ 44,70) gravado no Supabase |
+| **D8** | F12 e Ctrl+Shift+M (modo celular) | a tela cabe no celular | OK — layout adaptado à tela mobile sem quebra |
+| **D9** | `docker compose restart api` e o D3 de novo | 200, e os pedidos continuam lá | OK — 200 OK no cardápio e pedido #2 persistido em `/pedidos/meus` |
+
+### 5. Como parar a aplicação
+Para encerrar e remover os containers (os dados permanecem salvos no Supabase):
+
+    docker compose down
