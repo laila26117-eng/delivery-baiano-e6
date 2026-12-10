@@ -162,3 +162,18 @@ npm run api
 ```
 
 A API utilizará o banco Supabase configurado no arquivo `.env`.
+
+## Publicação com Docker
+
+### Pré-requisitos
+Para executar o sistema localmente com Docker, é necessário ter instalado na máquina:
+* **Docker Desktop** (aberto e em execução)
+* **Git Bash** (no Windows)
+
+### 1. Configuração das variáveis de ambiente (`.env`)
+Na raiz do repositório, crie um arquivo chamado `.env` contendo as variáveis de conexão com o banco e segurança (nunca envie este arquivo para o repositório). Utilize a estrutura abaixo preenchendo com as credenciais reais da equipe:
+
+```env
+DATABASE_URL=postgresql://usuario:senha@host:porta/postgres
+JWT_SEGREDO=sua_chave_secreta_aqui
+PORT=3000
