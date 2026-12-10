@@ -1,15 +1,15 @@
 # Requisições da API (Aula 16)
 
-Conferido em 30/11/2026, depois das camadas (Aula 20): as 11 requisições foram testadas novamente e apresentaram os resultados esperados.
+Conferido em 09/12/2026: as 11 requisições foram testadas novamente com a API integrada ao Supabase e apresentaram os resultados esperados.
 
 Ligar o servidor com `npm run api`. Fazer os testes em outro terminal, usando PowerShell ou Git Bash.
 
 | # | Requisição | Esperado | Deu certo? |
 |---|---|---|---|
-| 1 | `curl -i localhost:3000/produtos` | 200, os 5 pratos ativos | sim |
-| 2 | `curl -i localhost:3000/produtos/3` | 200, a moqueca | sim |
+| 1 | `curl -i localhost:3000/produtos` | 200, os 6 pratos ativos | sim |
+| 2 | `curl -i localhost:3000/produtos/3` | 200, Bobó de camarão | sim |
 | 3 | `curl -i localhost:3000/produtos/50` | 404, prato 50 não existe | sim |
-| 4 | `POST /pedidos` com 3 acarajés para a Barra às 12h | 201, total 4200 | sim |
+| 4 | `POST /pedidos` com 3 acarajés para a Barra às 12h | 201, total 4470 (R$ 44,70) | sim |
 | 5 | `POST /pedidos` para Liberdade | 400, não entregamos em Liberdade | sim |
 | 6 | `POST /pedidos` com o prato 99 | 400, prato 99 não existe | sim |
 | 7 | `curl -i localhost:3000/pedidos/1` | 200, o pedido 1 | sim |
