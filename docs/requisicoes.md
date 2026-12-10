@@ -46,3 +46,23 @@ curl -i -X PATCH localhost:3000/pedidos/1/status \
 | L10 | GET /pedidos/1 com token da cozinha | 200, cliente "Cliente removido", total preservado | Sim |
 | L11 | Novo cadastro com joana@email.com | 201, e-mail liberado | Sim |
 | L12 | Procurar "senha" e "eyJ" em data/auditoria.log | Nenhuma ocorrência | Sim |
+
+## Banco (Supabase)
+
+Testes realizados na branch `main`, após os merges dos Passos 3, 4 e 5, utilizando o Thunder Client e o Table Editor do Supabase.
+
+| Teste | Requisição / ação | Status esperado | Resultado no banco |
+|---|---|---|---|
+| B1 | `node src/testar-banco.js` | Conectou | Conexão com o banco e tabelas `usuarios` e `pedidos` encontradas. |
+| B2 | `POST /auth/cadastro` | 201 | Nova linha em `usuarios`, com `senha_hash` começando com `$2`. |
+| B3 | Repetir o cadastro | 400 | Nenhuma alteração no banco. |
+| B4 | `POST /auth/login` | 200 | Login realizado e token retornado. |
+| B5 | `POST /pedidos` (cliente) | 201 | Nova linha em `pedidos`, com `usuario_id`. |
+| B6 | `GET /pedidos/meus` (cliente) | 200 | Consulta dos pedidos do cliente. |
+| B7 | `GET /pedidos` (cozinha) | 200 | Consulta dos pedidos. |
+| B8 | `PATCH /pedidos/1/status` (cozinha) | 200 | Status do pedido atualizado. |
+| B9 | `GET /pedidos/abc` (cozinha) | 404 | Pedido não encontrado. |
+| B10 | `DELETE /auth/conta` (cliente) | 200 | Cliente anonimizado, com nome "Cliente removido", e-mail vazio e dados pessoais removidos dos pedidos. |
+| B11 | Reiniciar a API e executar `GET /pedidos` | 200 | Pedidos continuam armazenados no Supabase após reiniciar a API. |
+
+**Observação:** Nenhum dos testes deve retornar erro 500. Os dados ficam armazenados no Supabase e podem ser acessados por outros integrantes da equipe utilizando a mesma conexão com o banco.
