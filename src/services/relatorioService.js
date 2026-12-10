@@ -1,6 +1,6 @@
 // src/services/relatorioService.js — os pedidos viram uma planilha CSV
 // Quem usa: a rota da admin (GET /relatorios/pedidos.csv) e o script exportarCsv.js
-import * as repositorio from "../repositories/pedidoArquivoRepository.js";
+import * as repositorio from "../repositories/pedidoPgRepository.js";
 
 // Texto com ; ou aspas vai entre aspas, e a aspa de dentro dobra
 function campo(valor) {
