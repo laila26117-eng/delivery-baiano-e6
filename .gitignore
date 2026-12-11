@@ -3,3 +3,5 @@ data/
 /delivery-baiano-e6/
 .env
 backups/
+certs/
+nginx/certs/
