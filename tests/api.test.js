@@ -4,7 +4,8 @@ import jwt from "jsonwebtoken";
 
 import app from "../src/app.js";
 import { SEGREDO_JWT } from "../src/config/auth.js";
-
+import { readFileSync } from "node:fs";
+import pool from "../src/db.js";
 let servidor;
 
 before(() => {
@@ -13,14 +14,11 @@ before(() => {
     });
 });
 
-after(() => {
-    return new Promise((resolve, reject) => {
-        servidor.close((erro) => {
-            if (erro) reject(erro);
-            else resolve();
-        });
-    });
+after(async () => {
+servidor.close();
+await pool.end(); // senão o teste demora a terminar
 });
+
 
 function url(caminho) {
     return `http://127.0.0.1:${servidor.address().port}${caminho}`;
@@ -131,4 +129,12 @@ test("bloqueia criação de pedido sem autenticação", async () => {
     });
 
     assert.equal(resposta.status, 401);
+});
+test("GET /saude diz a versão e se o banco responde", async () => {
+const resposta = await fetch(url("/saude"));
+const corpo = await resposta.json();
+const pacote = JSON.parse(readFileSync("package.json", "utf8"));
+assert.equal(corpo.versao, pacote.version);
+// banco ok: 200; banco fora do ar: 503. Nunca 200 com o banco fora
+assert.equal(resposta.status, corpo.banco === "ok" ? 200 : 503);
 });

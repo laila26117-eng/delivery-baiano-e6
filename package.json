@@ -1,6 +1,6 @@
 {
   "name": "delivery-baiano-e6",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "homepage": "https://github.com/laila26117-eng/delivery-baiano-e6#readme",
   "bugs": {
@@ -16,7 +16,9 @@
     "start": "node src/demo-pedido.js",
     "dev": "node --watch src/demo-pedido.js",
     "test": "node --test",
-    "api": "node --watch src/server.js"
+    "api": "node --watch src/server.js",
+    "backup": "node src/backup.js",
+    "restaurar": "node src/restaurar-backup.js"
   },
   "keywords": [],
   "dependencies": {
