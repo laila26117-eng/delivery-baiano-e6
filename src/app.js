@@ -7,6 +7,7 @@ import {
   ErroSemPermissao
 } from "./erros.js";
 
+import rotasSaude from "./rotas/saude.js";
 import { auditar } from "./middlewares/auditar.js";
 
 import express from "express";
@@ -39,6 +40,7 @@ app.use(rotasProdutos);
 app.use(rotasPedidos);
 app.use(rotasAuth);
 app.use(rotasRelatorios);
+app.use(rotasSaude);
 
 // Rota não encontrada
 app.use((req, res) => {
