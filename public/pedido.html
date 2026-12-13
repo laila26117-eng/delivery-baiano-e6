@@ -89,3 +89,62 @@
     <footer></footer>
 </body>
 </html>
+<div id="resultado-pedido" style="margin-top: 16px; padding: 12px; border: 1px solid #ccc; display: none;"></div>
+
+    <script>
+      document.querySelector("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const caixa = document.getElementById("resultado-pedido");
+        caixa.style.display = "block";
+        caixa.textContent = "Enviando pedido...";
+
+        try {
+          // 1. Faz login automático com o cliente de demonstração para pegar o token JWT
+          const respLogin = await fetch("/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: "laila.teste@delivery.com",
+              senha: "SenhaForte123"
+            })
+          });
+          const dadosLogin = await respLogin.json();
+          if (!respLogin.ok) throw new Error(dadosLogin.erro || "Falha no login");
+
+          // 2. Monta a lista de itens a partir dos campos item_1 a item_6
+          const itens = [];
+          for (let id = 1; id <= 6; id++) {
+            const qtd = Number(document.querySelector(`[name="item_${id}"]`)?.value || 0);
+            if (qtd > 0) itens.push({ id, qtd });
+          }
+
+          // 3. Envia o pedido autenticado no formato exato esperado pelo validarPedido
+          const respPedido = await fetch("/pedidos", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${dadosLogin.token}`
+            },
+            body: JSON.stringify({
+              cliente: document.getElementById("nome").value.trim(),
+              bairro: document.getElementById("bairro").value,
+              hora: 19,
+              itens
+            })
+          });
+
+          const dadosPedido = await respPedido.json();
+          if (!respPedido.ok) throw new Error(dadosPedido.erro || "Erro ao criar pedido");
+
+          // 4. Exibe a confirmação na própria tela
+          const totalReais = (dadosPedido.total / 100).toFixed(2).replace(".", ",");
+          caixa.innerHTML = `
+            <strong>Pedido #${dadosPedido.id} confirmado!</strong><br>
+            Cliente: ${dadosPedido.cliente} | Bairro: ${dadosPedido.bairro}<br>
+            Status: ${dadosPedido.status} | Total com entrega: <strong>R$ ${totalReais}</strong>
+          `;
+        } catch (err) {
+          caixa.innerHTML = `<strong style="color: red;">Erro:</strong> ${err.message}`;
+        }
+      });
+    </script>
