@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -15,7 +14,7 @@
         <p>Comida baiana <strong>feita no dia</strong>, entregue na sua casa.</p>
 
         <nav aria-label="Navegação principal">
-            <ul>
+            <ul id="menu-navegacao">
                 <li><a href="#cardapio">Cardápio</a></li>
                 <li><a href="#como-pedir">Como pedir</a></li>
                 <li><a href="pedido.html">Fazer pedido</a></li>
@@ -180,6 +179,39 @@
         <p><a href="privacidade.html">Aviso de privacidade</a></p>
         <p><a href="#topo">Voltar ao topo</a></p>
     </footer>
+
+    <script>
+        (async () => {
+            const token = localStorage.getItem("token");
+            if (!token) return;
+
+            try {
+                const resp = await fetch("/auth/eu", {
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                if (!resp.ok) {
+                    localStorage.removeItem("token");
+                    return;
+                }
+
+                const usuario = await resp.json();
+                const menu = document.getElementById("menu-navegacao");
+                if (menu) {
+                    menu.innerHTML = `
+                        <li><a href="#cardapio">Cardápio</a></li>
+                        <li><a href="pedido.html">Fazer pedido</a></li>
+                        <li><span style="color: #f4b942; font-weight: bold;">Olá, ${usuario.nome} (${usuario.perfil})</span></li>
+                        <li><a href="#" id="btnSair">Sair</a></li>
+                    `;
+                    document.getElementById("btnSair").addEventListener("click", (e) => {
+                        e.preventDefault();
+                        localStorage.removeItem("token");
+                        window.location.reload();
+                    });
+                }
+            } catch (_) {}
+        })();
+    </script>
 
 </body>
 </html>
