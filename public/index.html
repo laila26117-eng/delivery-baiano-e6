@@ -1,80 +1,185 @@
+
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Delivery Dona Ju: comida baiana feita no dia e entregue na sua casa.">
     <title>Delivery Dona Ju - Cardápio</title>
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+
     <header id="topo">
-        <h1>Delivery dona Ju</h1>
-        <p>Comida Baiana <strong>feita no dia</strong>, entregue na sua casa</p>
-        <nav>
+        <h1>Delivery Dona Ju</h1>
+        <p>Comida baiana <strong>feita no dia</strong>, entregue na sua casa.</p>
+
+        <nav aria-label="Navegação principal">
             <ul>
                 <li><a href="#cardapio">Cardápio</a></li>
                 <li><a href="#como-pedir">Como pedir</a></li>
                 <li><a href="pedido.html">Fazer pedido</a></li>
-                <li><a href="#">Acompanhar pedido</a></li>
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="cadastro.html">Cadastrar</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
+        <section class="destaque">
+            <div class="destaque-conteudo">
+                <p class="destaque-legenda">SABOR E TRADIÇÃO DA BAHIA</p>
+                <h2>Comida baiana feita no dia, entregue na sua casa.</h2>
+                <p>Ingredientes selecionados e receitas cheias de tradição.</p>
+                <a class="botao-principal" href="#cardapio">
+                    Conheça nosso cardápio
+                </a>
+            </div>
+
+            <div class="destaque-imagem">
+                <img src="img/acaraje.jpg"
+                     alt="Acarajé baiano servido com vatapá e camarão">
+            </div>
+        </section>
+
         <section id="cardapio">
-            <h2>Cardápio</h2>
-            <ul>
-                <li>Acarajé</li>
-                <p>Bolinho de feijão-fradinho frito no dendê, com vatapá e camarão</p>
-                <p><strong>R$ 12,90</strong></p>
-                <li>Moqueca de banana</li>
-                <p>Prato vegano que substitui o peixe pela banana madura mantendo a base tradicional da culinária baiana</p>
-                <p><strong>R$ 15,90</strong></p>
-                <li>Bobó de camarão</li>
-                <p>Creme denso e aveludado de mandioca (aipim) cozida e batida</p>
-                <p><strong>R$ 20,90</strong></p>
-                <li>Vatapá</li>
-                <p>Creme denso e aveludado típico da culinária baiana e afro-brasileira</p>
-                <p><strong>R$ 10,90</strong></p>
-                <li>Caruru</li>
-                <p>Ensopado de quiabos cortados, preparado com camarão seco, azeite de dendê, castanhas e amendoim</p>
-                <p><strong>R$ 18,90</strong></p>
-                <li>Abará</li>
-                <p>Da mesma família do acarajé, leva massa de feijão-fradinho, mas é cozido no vapor envolto em folhas de bananeira.</p>
-                <p><strong>R$ 12,90</strong></p>
-            </ul>
+            <h2>Nosso cardápio</h2>
+            <p>Escolha seu prato favorito e peça para receber em casa.</p>
+
+            <div class="cardapio-grid">
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/acaraje.jpg"
+                         alt="Acarajé com vatapá e camarão">
+                    <div class="prato-conteudo">
+                        <h3>Acarajé</h3>
+                        <p>Bolinho de feijão-fradinho frito no dendê, com vatapá e camarão.</p>
+                        <span class="prato-preco">R$ 12,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/moqueca-banana.jpg"
+                         alt="Moqueca baiana de banana">
+                    <div class="prato-conteudo">
+                        <h3>Moqueca de banana</h3>
+                        <p>Prato vegano que substitui o peixe pela banana madura, mantendo a base tradicional da culinária baiana.</p>
+                        <span class="prato-preco">R$ 15,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/bobo-camarao.jpg"
+                         alt="Bobó de camarão cremoso">
+                    <div class="prato-conteudo">
+                        <h3>Bobó de camarão</h3>
+                        <p>Creme aveludado de mandioca com camarões e temperos tradicionais.</p>
+                        <span class="prato-preco">R$ 20,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/vatapa.jpg"
+                         alt="Vatapá baiano">
+                    <div class="prato-conteudo">
+                        <h3>Vatapá</h3>
+                        <p>Creme denso e aveludado típico da culinária baiana e afro-brasileira.</p>
+                        <span class="prato-preco">R$ 10,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/caruru.jpg"
+                         alt="Caruru baiano com quiabo e camarão seco">
+                    <div class="prato-conteudo">
+                        <h3>Caruru</h3>
+                        <p>Ensopado de quiabo com camarão seco, azeite de dendê, castanhas e amendoim.</p>
+                        <span class="prato-preco">R$ 18,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+                <article class="prato-card">
+                    <img class="prato-imagem"
+                         src="img/abara.jpg"
+                         alt="Abará cozido em folha de bananeira">
+                    <div class="prato-conteudo">
+                        <h3>Abará</h3>
+                        <p>Massa de feijão-fradinho temperada e cozida no vapor em folha de bananeira.</p>
+                        <span class="prato-preco">R$ 12,90</span>
+                        <a class="botao" href="pedido.html">Fazer pedido</a>
+                    </div>
+                </article>
+
+            </div>
         </section>
+
         <section id="como-pedir">
-            <ol>
-                <li>Escolha os pratos no cardápio</li>
-                <li>Clique em <em>Fazer pedido</em> e preencha os seus dados</li>
-                <li>Pague na entrega, em dinheiro ou Pix.</li>
-            </ol>
+            <h2>Como pedir</h2>
+
+            <div class="passos">
+                <article class="passo">
+                    <h3>01. Escolha seu prato</h3>
+                    <p>Confira as opções disponíveis no nosso cardápio.</p>
+                </article>
+
+                <article class="passo">
+                    <h3>02. Faça seu pedido</h3>
+                    <p>Preencha seus dados e informe o endereço de entrega.</p>
+                </article>
+
+                <article class="passo">
+                    <h3>03. Receba em casa</h3>
+                    <p>Pague na entrega, em dinheiro ou Pix.</p>
+                </article>
+            </div>
+
+            <p>
+                <a class="botao-principal" href="pedido.html">
+                    Fazer meu pedido
+                </a>
+            </p>
         </section>
-        <section id="#"><h2>
-            </section>
+
         <section id="precos">
-        <h2>Preços</h2>
-        <table>
-          <caption>Preço de cada prato</caption>
-          <thead>
-            <tr>
-              <th scope="col">Prato</th>
-              <th scope="col">Preço</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Acarajé</td><td>R$ 12,90</td></tr>
-            <tr><td>Moqueca de banana</td><td>R$ 15,90</td></tr>
-            <tr><td>Bobó de camarão</td><td>R$ 20,90</td></tr>
-            <tr><td>Vatapá</td><td>R$ 10,90</td></tr>
-            <tr><td>Caruru</td><td>R$ 18,90</td></tr>
-            <tr><td>Abará</td><td>R$ 12,90</td></tr>
-          </tbody>
-        </table>
-      </section>
-        </h2></section>
+            <h2>Lista de preços</h2>
+
+            <table>
+                <caption>Preço de cada prato</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Prato</th>
+                        <th scope="col">Preço</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Acarajé</td><td>R$ 12,90</td></tr>
+                    <tr><td>Moqueca de banana</td><td>R$ 15,90</td></tr>
+                    <tr><td>Bobó de camarão</td><td>R$ 20,90</td></tr>
+                    <tr><td>Vatapá</td><td>R$ 10,90</td></tr>
+                    <tr><td>Caruru</td><td>R$ 18,90</td></tr>
+                    <tr><td>Abará</td><td>R$ 12,90</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
     <footer>
-        <p>Pedidos das 11h ás 22h. Entregamos no Rio Vermelho, na Barra, na Pituba e em Itapuã.</p>
+        <p><strong>Delivery Dona Ju</strong></p>
+        <p>Pedidos das 11h às 22h.</p>
+        <p>Entregamos no Rio Vermelho, na Barra, na Pituba e em Itapuã.</p>
+        <p><a href="privacidade.html">Aviso de privacidade</a></p>
         <p><a href="#topo">Voltar ao topo</a></p>
     </footer>
+
 </body>
 </html>
