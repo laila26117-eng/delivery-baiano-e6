@@ -99,7 +99,11 @@
                 localStorage.setItem("token", resultado.token);
 
                 mensagem.textContent = "Login realizado com sucesso!";
-
+                
+                setTimeout(() => {
+                     window.location.href = "pedido.html";
+                }, 1000);
+                
                 formulario.reset();
                 campoSenha.type = "password";
                 botaoMostrar.textContent = "Mostrar";
