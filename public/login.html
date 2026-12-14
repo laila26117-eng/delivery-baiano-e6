@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Delivery Dona Ju</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Delivery Dona Ju</h1>
+        <h2>Entrar na minha conta</h2>
+        <a href="index.html">Voltar ao cardápio</a>
+    </header>
+
+    <main>
+        <form id="formLogin">
+            <p>
+                <label for="email">E-mail:</label><br>
+                <input
+                    type="email"
+                    id="email"
+                    required
+                    autocomplete="email"
+                    placeholder="seuemail@exemplo.com"
+                >
+            </p>
+
+            <p>
+                <label for="senha">Senha:</label><br>
+                <input
+                    type="password"
+                    id="senha"
+                    required
+                    maxlength="72"
+                    autocomplete="current-password"
+                    placeholder="Digite sua senha"
+                >
+                <button type="button" id="mostrarSenha">
+                    Mostrar
+                </button>
+            </p>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+
+        <p>
+            Ainda não tem conta?
+            <a href="cadastro.html">Cadastre-se</a>
+        </p>
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formLogin");
+        const mensagem = document.getElementById("mensagem");
+        const campoSenha = document.getElementById("senha");
+        const botaoMostrar = document.getElementById("mostrarSenha");
+
+        botaoMostrar.addEventListener("click", () => {
+            const mostrar = campoSenha.type === "password";
+            campoSenha.type = mostrar ? "text" : "password";
+            botaoMostrar.textContent = mostrar ? "Esconder" : "Mostrar";
+        });
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+            mensagem.textContent = "Verificando seus dados...";
+
+            const dados = {
+                email: document.getElementById("email").value.trim(),
+                senha: campoSenha.value
+            };
+
+            try {
+                const resposta = await fetch("/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(dados)
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        resultado.erro || "Não foi possível entrar."
+                    );
+                }
+
+                if (!resultado.token) {
+                    throw new Error("A API não retornou o token de acesso.");
+                }
+
+                // Armazenamento simples para a demonstração.
+                // Para produção, prefira cookie HttpOnly, Secure e SameSite.
+                localStorage.setItem("token", resultado.token);
+
+                mensagem.textContent = "Login realizado com sucesso!";
+
+                formulario.reset();
+                campoSenha.type = "password";
+                botaoMostrar.textContent = "Mostrar";
+
+            } catch (erro) {
+                mensagem.textContent = erro.message;
+            }
+        });
+    </script>
+</body>
+</html>
