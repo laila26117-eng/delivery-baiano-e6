@@ -1,5 +1,5 @@
 
- // src/models/ItemPedido.js - um prato dentro do pedido, com a quantidade
+// src/models/ItemPedido.js - um prato dentro do pedido, com a quantidade
 // Guarda o preço do dia: se o cardápio mudar amanhã, este pedido não muda.
 
 import { ErroValidacao } from "../erros.js";

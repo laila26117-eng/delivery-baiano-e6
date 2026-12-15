@@ -6,17 +6,17 @@ import { ErroNaoAutenticado } from "../erros.js";
 
 // Cabeçalho esperado: Authorization: Bearer <token>
 export function autenticar(req, res, next) {
-  const [tipo, token] = (req.headers.authorization ?? "").split(" ");
+    const [tipo, token] = (req.headers.authorization ?? "").split(" ");
 
-  if (tipo !== "Bearer" || !token) {
-    throw new ErroNaoAutenticado("faça login para continuar");
-  }
+    if (tipo !== "Bearer" || !token) {
+        throw new ErroNaoAutenticado("faça login para continuar");
+    }
 
-  try {
-    req.usuario = jwt.verify(token, SEGREDO_JWT);
-  } catch {
-    throw new ErroNaoAutenticado("token inválido ou vencido");
-  }
+    try {
+        req.usuario = jwt.verify(token, SEGREDO_JWT);
+    } catch {
+        throw new ErroNaoAutenticado("token inválido ou vencido");
+    }
 
-  next();
+    next();
 }

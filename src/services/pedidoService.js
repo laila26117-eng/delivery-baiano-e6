@@ -11,60 +11,60 @@ const STATUS = ["recebido", "em preparo", "saiu para entrega", "entregue", "canc
 
 // O prato do cardÃ¡pio vira um Produto, que sabe conferir o estoque
 function produtoDoCardapio(id) {
-  const dados = buscarProduto(Number(id));
-  if (!dados) {
-    throw new ErroValidacao(`prato ${id} nÃ£o existe`);
-  }
-  return new Produto(dados.id, dados.nome, dados.preco, dados.estoque, dados.ativo);
+    const dados = buscarProduto(Number(id));
+    if (!dados) {
+        throw new ErroValidacao(`prato ${id} nÃ£o existe`);
+    }
+    return new Produto(dados.id, dados.nome, dados.preco, dados.estoque, dados.ativo);
 }
 
 // Cria o pedido no nome de quem estÃ¡ logado, valida e grava
 export async function criarPedido({ cliente, bairro, hora, itens }, usuario) {
-  if (!cliente) {
-    throw new ErroValidacao("informe o nome do cliente");
-  }
-  if (!Array.isArray(itens) || itens.length === 0) {
-    throw new ErroValidacao("o pedido precisa de pelo menos um item");
-  }
-  const pedido = new Pedido(bairro, hora);
-  for (const item of itens) {
-    pedido.adicionarItem(produtoDoCardapio(item.id), item.qtd);
-  }
-  return repositorio.salvar({ cliente, usuarioId: usuario.id, ...pedido.paraObjeto() });
+    if (!cliente) {
+        throw new ErroValidacao("informe o nome do cliente");
+    }
+    if (!Array.isArray(itens) || itens.length === 0) {
+        throw new ErroValidacao("o pedido precisa de pelo menos um item");
+    }
+    const pedido = new Pedido(bairro, hora);
+    for (const item of itens) {
+        pedido.adicionarItem(produtoDoCardapio(item.id), item.qtd);
+    }
+    return repositorio.salvar({ cliente, usuarioId: usuario.id, ...pedido.paraObjeto() });
 }
 
 // Um pedido pelo nÃºmero: o cliente sÃ³ vÃª o que Ã© dele
 export async function buscarPedido(id, usuario) {
-  const pedido = await repositorio.buscarPorId(id);
-  if (!pedido) {
-    throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
-  }
-  if (usuario.perfil === "cliente" && pedido.usuarioId !== usuario.id) {
-    throw new ErroSemPermissao("esse pedido nÃ£o Ã© seu");
-  }
-  return pedido;
+    const pedido = await repositorio.buscarPorId(id);
+    if (!pedido) {
+        throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
+    }
+    if (usuario.perfil === "cliente" && pedido.usuarioId !== usuario.id) {
+        throw new ErroSemPermissao("esse pedido nÃ£o Ã© seu");
+    }
+    return pedido;
 }
 
 // Os pedidos de um cliente, do mais novo para o mais antigo
 export async function listarDoCliente(usuarioId) {
-  const pedidos = await repositorio.listar();
-  return pedidos.filter((pedido) => pedido.usuarioId === usuarioId).reverse();
+    const pedidos = await repositorio.listar();
+    return pedidos.filter((pedido) => pedido.usuarioId === usuarioId).reverse();
 }
 
 // A fila da cozinha: o que ainda nÃ£o foi entregue nem cancelado
 export async function listarFila() {
-  const pedidos = await repositorio.listar();
-  return pedidos.filter((pedido) => pedido.status !== "entregue" && pedido.status !== "cancelado");
+    const pedidos = await repositorio.listar();
+    return pedidos.filter((pedido) => pedido.status !== "entregue" && pedido.status !== "cancelado");
 }
 
 // A cozinha muda sÃ³ o status
 export async function mudarStatus(id, status) {
-  if (!STATUS.includes(status)) {
-    throw new ErroValidacao(`status invÃ¡lido. Use um destes: ${STATUS.join(", ")}`);
-  }
-  const pedido = await repositorio.atualizarStatus(id, status);
-  if (!pedido) {
-    throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
-  }
-  return pedido;
+    if (!STATUS.includes(status)) {
+        throw new ErroValidacao(`status invÃ¡lido. Use um destes: ${STATUS.join(", ")}`);
+    }
+    const pedido = await repositorio.atualizarStatus(id, status);
+    if (!pedido) {
+        throw new ErroNaoEncontrado(`pedido ${id} nÃ£o existe`);
+    }
+    return pedido;
 }

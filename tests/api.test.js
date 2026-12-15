@@ -15,8 +15,8 @@ before(() => {
 });
 
 after(async () => {
-servidor.close();
-await pool.end(); // senão o teste demora a terminar
+    servidor.close();
+    await pool.end(); // senão o teste demora a terminar
 });
 
 
@@ -131,10 +131,10 @@ test("bloqueia criação de pedido sem autenticação", async () => {
     assert.equal(resposta.status, 401);
 });
 test("GET /saude diz a versão e se o banco responde", async () => {
-const resposta = await fetch(url("/saude"));
-const corpo = await resposta.json();
-const pacote = JSON.parse(readFileSync("package.json", "utf8"));
-assert.equal(corpo.versao, pacote.version);
-// banco ok: 200; banco fora do ar: 503. Nunca 200 com o banco fora
-assert.equal(resposta.status, corpo.banco === "ok" ? 200 : 503);
+    const resposta = await fetch(url("/saude"));
+    const corpo = await resposta.json();
+    const pacote = JSON.parse(readFileSync("package.json", "utf8"));
+    assert.equal(corpo.versao, pacote.version);
+    // banco ok: 200; banco fora do ar: 503. Nunca 200 com o banco fora
+    assert.equal(resposta.status, corpo.banco === "ok" ? 200 : 503);
 });

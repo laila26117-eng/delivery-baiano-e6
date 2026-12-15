@@ -28,7 +28,7 @@ export async function salvar(dados) {
         id: maiorId + 1,
         criadoEm: new Date().toISOString(),
         status: "recebido",
-        ...dados,
+            ...dados,
     };
     pedidos.push(novo);
     await mkdir(PASTA, { recursive: true });
@@ -51,13 +51,13 @@ export async function atualizarStatus(id, status) {
 // LGPD: tira o nome do cliente dos pedidos da conta. Valores, itens e bairro
 // ficam, porque a contadora precisa deles. Devolve quantos pedidos mudaram
 export async function anonimizarCliente(usuarioId) {
-  const pedidos = await listar();
-  const daConta = pedidos.filter((pedido) => pedido.usuarioId === usuarioId);
-  for (const pedido of daConta) {
-    pedido.cliente = "Cliente removido";
-  }
-  if (daConta.length > 0) {
-    await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
-  }
-  return daConta.length;
+    const pedidos = await listar();
+    const daConta = pedidos.filter((pedido) => pedido.usuarioId === usuarioId);
+    for (const pedido of daConta) {
+        pedido.cliente = "Cliente removido";
+    }
+    if (daConta.length > 0) {
+        await writeFile(ARQUIVO, JSON.stringify(pedidos, null, 2), "utf-8");
+    }
+    return daConta.length;
 }
