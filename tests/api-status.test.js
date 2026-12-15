@@ -1,11 +1,11 @@
 
-// tests/api.test.js - a API respondendo com o status certo (Aula 29)
+// tests/api-status.test.js - a API respondendo com o status certo (Aula 29)
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
-import app from "../../app.js";
-import { SEGREDO_JWT } from "../../config/auth.js";
+import app from "../src/app.js";
+import { SEGREDO_JWT } from "../src/config/auth.js";
 
 let servidor;
 
