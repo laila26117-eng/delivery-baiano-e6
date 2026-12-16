@@ -1,10 +1,10 @@
 
 // src/app.js - servidor do Delivery
 import {
-  ErroValidacao,
-  ErroNaoEncontrado,
-  ErroNaoAutenticado,
-  ErroSemPermissao
+    ErroValidacao,
+    ErroNaoEncontrado,
+    ErroNaoAutenticado,
+    ErroSemPermissao
 } from "./erros.js";
 
 import rotasSaude from "./rotas/saude.js";
@@ -22,8 +22,8 @@ const app = express();
 
 // Log das requisições
 app.use((req, res, next) => {
-  console.log(`${req.method} ${req.url}`);
-  next();
+    console.log(`${req.method} ${req.url}`);
+    next();
 });
 
 // Auditoria: registra acessos a contas, pedidos e relatórios
@@ -44,40 +44,40 @@ app.use(rotasSaude);
 
 // Rota não encontrada
 app.use((req, res) => {
-  res.status(404).json({
-    erro: `rota não encontrada: ${req.method} ${req.url}`
-  });
+    res.status(404).json({
+        erro: `rota não encontrada: ${req.method} ${req.url}`
+    });
 });
 
 // Tratamento de erros
 app.use((erro, req, res, next) => {
-  if (erro instanceof ErroValidacao) {
-    return res.status(400).json({ erro: erro.message });
-  }
+    if (erro instanceof ErroValidacao) {
+        return res.status(400).json({ erro: erro.message });
+    }
 
-  if (erro instanceof ErroNaoEncontrado) {
-    return res.status(404).json({ erro: erro.message });
-  }
+    if (erro instanceof ErroNaoEncontrado) {
+        return res.status(404).json({ erro: erro.message });
+    }
 
-  if (erro instanceof ErroNaoAutenticado) {
-    return res.status(401).json({ erro: erro.message });
-  }
+    if (erro instanceof ErroNaoAutenticado) {
+        return res.status(401).json({ erro: erro.message });
+    }
 
-  if (erro instanceof ErroSemPermissao) {
-    return res.status(403).json({ erro: erro.message });
-  }
+    if (erro instanceof ErroSemPermissao) {
+        return res.status(403).json({ erro: erro.message });
+    }
 
-  if (erro.type === "entity.parse.failed") {
-    return res.status(400).json({
-      erro: "o corpo não é um JSON válido"
+    if (erro.type === "entity.parse.failed") {
+        return res.status(400).json({
+            erro: "o corpo não é um JSON válido"
+        });
+    }
+
+    console.error(erro);
+
+    return res.status(500).json({
+        erro: "erro interno, tente de novo em instantes"
     });
-  }
-
-  console.error(erro);
-
-  return res.status(500).json({
-    erro: "erro interno, tente de novo em instantes"
-  });
 });
 
 export default app;

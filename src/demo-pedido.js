@@ -1,4 +1,4 @@
-﻿// src/demo-pedido.js - monta pedidos com as classes Produto e Pedido
+// src/demo-pedido.js - monta pedidos com as classes Produto e Pedido
 // Rodar na pasta do repositÃ³rio: node src/demo-pedido.js
 import Produto from "./models/Produto.js";
 import Pedido from "./models/Pedido.js";
